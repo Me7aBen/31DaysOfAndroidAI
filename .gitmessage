@@ -1,0 +1,6 @@
+# <tipo>(<alcance>): <resumen en imperativo, máx. ~60 caracteres>
+#
+# tipos: feat | fix | refactor | build | docs | test | chore
+# alcances: dayNN | core | challenge | app
+#
+# Cuerpo (opcional): qué cambia y por qué, líneas de ~72 caracteres.
