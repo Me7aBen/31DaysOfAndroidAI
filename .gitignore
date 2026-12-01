@@ -14,3 +14,5 @@
 .cxx
 local.properties
 
+# Config de Firebase de cada quien (no se sube al repo público)
+app/google-services.json

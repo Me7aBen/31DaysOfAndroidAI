@@ -3,6 +3,12 @@ plugins {
   alias(libs.plugins.compose.compiler)
 }
 
+// El plugin de Google Services lee app/google-services.json (lo descargas de la consola de Firebase).
+// Solo se aplica si el archivo existe, para que el proyecto compile antes de conectarlo.
+if (file("google-services.json").exists()) {
+  apply(plugin = libs.plugins.google.services.get().pluginId)
+}
+
 android {
   namespace = "pe.tecsup.androidai"
   compileSdk = 37
@@ -62,4 +68,8 @@ dependencies {
   // Tooling
   debugImplementation(libs.androidx.compose.ui.tooling)
 
+
+  // Firebase AI Logic (Gemini). La API key vive en Firebase, nunca en la app.
+  implementation(platform(libs.firebase.bom))
+  implementation(libs.firebase.ai)
 }
